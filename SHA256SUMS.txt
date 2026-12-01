@@ -1,2 +1,0 @@
-34e2e16754bc3e178d43d7b3eb9ee31082b7e6d00114a1eb088bbeeee9ce4c8b  NiTermux-release.apk
-9d5fe363e03e089d6a71f63ac25b00cf558732326f2d90a04201dd2b00fd71ef  NiTermux-0.1.0.zip
