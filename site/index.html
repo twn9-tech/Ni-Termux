@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09120f">
+  <meta name="description" content="Unduh NiTermux, aplikasi terminal Android berbasis Termux dengan shell dan paket nyata.">
+  <meta property="og:title" content="NiTermux — Terminal Android">
+  <meta property="og:description" content="Unduh APK NiTermux release 0.1.0 untuk Android.">
+  <meta property="og:type" content="website">
+  <title>NiTermux — Terminal Android</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #09120f;
+      --panel: #101c17;
+      --panel-2: #14231c;
+      --line: #263a30;
+      --text: #ecf5ee;
+      --muted: #a3b5a9;
+      --green: #85f0a0;
+      --green-deep: #153e28;
+      --amber: #ffd487;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 78% 8%, #173426 0, transparent 34rem), var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1040px, calc(100% - 36px)); margin: 0 auto; }
+    header { padding: 26px 0; border-bottom: 1px solid rgba(133, 240, 160, .12); }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 750; letter-spacing: -.03em; }
+    .mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: var(--green); color: #07140b; font: 800 18px var(--mono); box-shadow: 0 0 28px #85f03326; }
+    .brand-name { font-size: 1.18rem; }
+    .brand-name span { color: var(--green); }
+    main { padding: clamp(52px, 9vw, 104px) 0 76px; }
+    .hero { max-width: 770px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 6px 11px; border: 1px solid #31553e; border-radius: 999px; color: var(--green); background: #11251a; font: 600 .78rem var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+    h1 { margin: 24px 0 14px; font-size: clamp(2.7rem, 8vw, 5.1rem); line-height: .98; letter-spacing: -.065em; }
+    h1 span { color: var(--green); }
+    .lead { max-width: 620px; margin: 0; color: var(--muted); font-size: clamp(1.05rem, 2.2vw, 1.24rem); }
+    .terminal { max-width: 690px; margin-top: 32px; overflow: hidden; border: 1px solid var(--line); border-radius: 15px; background: #070d0a; box-shadow: 0 22px 70px #0005; }
+    .term-top { display: flex; align-items: center; gap: 7px; padding: 12px 15px; border-bottom: 1px solid #1d2b23; color: #7d9184; font: .76rem var(--mono); }
+    .term-dot { width: 8px; height: 8px; border-radius: 50%; background: #405348; }
+    .term-label { margin-left: auto; }
+    .term-body { padding: 18px 20px 21px; font: clamp(.78rem, 2.4vw, .92rem)/1.85 var(--mono); color: #bed3c3; }
+    .prompt { color: var(--green); }
+    .comment { color: #718578; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 27px; }
+    .button { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; gap: 10px; padding: 0 20px; border: 1px solid transparent; border-radius: 10px; text-decoration: none; font-weight: 750; transition: transform .16s ease, background .16s ease, border-color .16s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button:focus-visible, a:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+    .primary { background: var(--green); color: #09140c; }
+    .primary:hover { background: #a0f5b2; }
+    .secondary { border-color: #3b5547; background: #122018; color: var(--text); }
+    .secondary:hover { border-color: var(--green); background: #17291e; }
+    .arrow { font-size: 1.1rem; }
+    .meta { margin-top: 14px; color: #87988c; font: .78rem var(--mono); }
+    .meta strong { color: #cbd9ce; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(250px, .85fr); gap: 18px; margin-top: 67px; }
+    .card { padding: 23px; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(145deg, #122019, #0e1913); }
+    h2 { margin: 0 0 14px; font-size: 1.04rem; letter-spacing: -.02em; }
+    .steps { display: grid; gap: 13px; margin: 0; padding: 0; list-style: none; counter-reset: steps; }
+    .steps li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; color: var(--muted); }
+    .steps li::before { counter-increment: steps; content: counter(steps); display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid #45614f; border-radius: 50%; color: var(--green); font: .75rem var(--mono); }
+    .warning { border-color: #5b4a2e; background: linear-gradient(145deg, #241c11, #17150f); }
+    .warning h2 { color: var(--amber); }
+    .warning p { margin: 0; color: #d1c4a8; font-size: .94rem; }
+    .checksum { margin-top: 16px; padding-top: 13px; border-top: 1px solid #3a3323; }
+    .checksum label { display: block; margin-bottom: 5px; color: #a99c80; font: .7rem var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+    code { color: #d7eadb; font: .74rem/1.7 var(--mono); overflow-wrap: anywhere; }
+    footer { padding: 22px 0 32px; border-top: 1px solid rgba(133, 240, 160, .12); color: #839589; font-size: .82rem; }
+    footer a { color: #acd9b5; text-underline-offset: 3px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; margin-top: 45px; } }
+    @media (max-width: 480px) { .wrap { width: min(100% - 26px, 1040px); } header { padding: 18px 0; } .actions { align-items: stretch; flex-direction: column; } .button { width: 100%; } .term-body { padding: 15px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="NiTermux beranda">
+        <span class="mark" aria-hidden="true">&gt;_</span>
+        <span class="brand-name">Ni<span>Termux</span></span>
+      </a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow"><span class="dot" aria-hidden="true"></span> Release 0.1.0 · Android 7+</div>
+      <h1 id="page-title">Terminal sungguhan.<br><span>Di Android.</span></h1>
+      <p class="lead">NiTermux adalah build Android berbasis Termux dengan terminal emulator, shell, dan lingkungan paket nyata—bukan demo.</p>
+      <div class="terminal" aria-label="Contoh terminal NiTermux">
+        <div class="term-top"><span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span><span class="term-label">~/ni-termux</span></div>
+        <div class="term-body"><span class="prompt">$</span> pkg update<br><span class="comment"># Perbarui indeks paket Termux</span><br><span class="prompt">$</span> pkg install python<br><span class="comment"># Pasang paket dari lingkungan Android</span></div>
+      </div>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/twn9-tech/Ni-Termux/releases/download/v0.1.0/NiTermux-release.apk" aria-label="Unduh APK NiTermux versi 0.1.0"><span class="arrow" aria-hidden="true">↓</span> Unduh APK</a>
+        <a class="button secondary" href="https://github.com/twn9-tech/Ni-Termux/releases/download/v0.1.0/NiTermux-0.1.0.zip" aria-label="Unduh arsip ZIP NiTermux versi 0.1.0"><span class="arrow" aria-hidden="true">↓</span> Unduh ZIP</a>
+      </div>
+      <p class="meta"><strong>v0.1.0</strong> · APK universal · arm64-v8a, armeabi-v7a, x86, x86_64 · sekitar 114 MiB</p>
+    </section>
+    <section class="grid" aria-label="Petunjuk instalasi dan catatan">
+      <article class="card">
+        <h2>Cara memasang</h2>
+        <ol class="steps">
+          <li>Unduh APK langsung, atau unduh ZIP lalu ekstrak file APK di dalamnya.</li>
+          <li>Buka APK dan izinkan pemasangan dari sumber ini jika Android memintanya.</li>
+          <li>Selesaikan pemasangan, lalu buka NiTermux dan tunggu bootstrap awal selesai.</li>
+        </ol>
+      </article>
+      <aside class="card warning">
+        <h2>Perhatian sebelum memasang</h2>
+        <p>NiTermux memakai ID aplikasi <code>com.termux</code>, jadi tidak dapat dipasang berdampingan dengan Termux resmi. Cadangkan data penting sebelum menghapus aplikasi lama.</p>
+        <div class="checksum">
+          <label for="sha">SHA-256 APK</label>
+          <code id="sha">34e2e16754bc3e178d43d7b3eb9ee31082b7e6d00114a1eb088bbeeee9ce4c8b</code>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap footer-row">
+      <span>NiTermux adalah build komunitas dan tidak berafiliasi dengan maintainer Termux.</span>
+      <span>Basis aplikasi: <a href="https://github.com/termux/termux-app">Termux</a> · Lisensi kode utama: GPLv3-only.</span>
+    </div>
+  </footer>
+</body>
+</html>
